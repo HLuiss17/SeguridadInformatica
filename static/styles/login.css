@@ -1,0 +1,113 @@
+/* Fuentes y tamaño base */
+* {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+}
+
+/* Contenedor principal */
+.contenedorPrincipal {
+    background-color: #1c2a48;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Tarjetas */
+.card {
+    border: 3px solid #ff6f00;
+    background-color: #111111;
+    color: #DFFFBF;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 15px #ff6f00;
+}
+
+/* Títulos centrados */
+.text-center {
+    font-weight: bold;
+    color: white;
+}
+
+/* Inputs de formulario */
+.form-control {
+    background-color: #3c3d3d;
+    color: white;
+    border: 2px solid #ff6f00;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* Placeholder */
+.form-control::placeholder {
+    color: #797a79;
+}
+
+/* Botones */
+.btn {
+    background-color: #d85f02;
+    border: 2px solid #d85f02;
+    border-radius: 12px;
+    color: #f7f8f6;
+    font-weight: bold;
+    padding: 10px 20px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #ff6f00;
+    color: rgb(253, 252, 252);
+    box-shadow: 0 0 10px #ff6f00;
+}
+
+/* Links de registro o acciones */
+.registrar {
+    color: #f7f8f6;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.registrar:hover {
+    color: #ff6f00;
+    text-decoration: underline;
+}
+
+/* Formularios centrados */
+.row.justify-align-items {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mensajes de alerta */
+.text {
+    color: #06f019;
+    font-weight: bold;
+}
+
+.alert-info {
+    background-color: #001F00;
+    color: #7FFF00;
+    border: 1px solid #7FFF00;
+}
+
+/* Validación de contraseña en tiempo real */
+#passwordHelp {
+    color: #C0C0C0;
+    /* gris por defecto */
+}
+
+#passwordHelp.invalid {
+    color: #D9534F;
+    /* rojo suave */
+}
+
+#passwordHelp.valid {
+    color: #5CB85C;
+    /* verde suave */
+}
+
+/* Botón deshabilitado */
+#btnRegistro:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

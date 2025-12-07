@@ -1,0 +1,54 @@
+body {
+    background: linear-gradient(135deg, #1c2a48, #3a5068);
+    color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.navbar-custom {
+    background-color: #0d1b2a;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-hover {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-hover:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.card-gradient-warning {
+    background: linear-gradient(135deg, #f3a712, #ff6f00);
+    color: #1c1c1c;
+}
+
+.btn-warning {
+    border: none;
+}
+
+.btn-warning:hover {
+    background-color: #e69500;
+}
+
+.footer {
+    background-color: #0d1b2a;
+    color: #f8f9fa;
+}
+
+.instructions {
+    font-size: 0.95rem;
+    color: #111111;
+}
+
+.example-text {
+    font-family: monospace;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+}

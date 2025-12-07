@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos Guardados</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../static/styles/datos.css"> 
+</head>
+
+<body>
+
+    <!-- NAVBAR (MISMO DISEÑO) -->
+    <nav class="navbar navbar-expand-lg navbar-custom py-3">
+        <div class="container">
+            <a class="navbar-brand text-white" href="{{ url_for('dashboard') }}">Seguridad Informática</a>
+
+            <div class="d-flex ms-auto user-info">
+                <span class="me-2">👤 {{ usuario }}</span>
+                <a href="/logout" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container d-flex justify-content-center mt-5">
+
+        <div class="card card-hover card-gradient-warning w-100" style="max-width: 800px;">
+            <div class="card-body">
+
+                <!-- Encabezado -->
+                <div class="text-center mb-4">
+                    <i class="bi bi-folder-fill display-1 mb-3"></i>
+                    <h3 class="card-title">Datos Cifrados Guardados</h3>
+                    <p class="instructions">
+                        Aquí puedes ver todos los textos cifrados que tienes almacenados en tu cuenta.
+                    </p>
+                </div>
+
+                <!-- Lista de datos -->
+                <ul class="list-group mt-3">
+                    {% for d in datos %}
+                    <li class="list-group-item">
+                        <i class="bi bi-shield-lock-fill text-warning"></i> {{ d[0] }}
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <!-- Volver -->
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-dark">
+                        <i class="bi bi-arrow-left"></i> Volver al Dashboard
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER (MISMO DISEÑO) -->
+    <footer class="footer text-center py-4 mt-5">
+        &copy; 2025 Proyecto de Seguridad Informática. Todos los derechos reservados.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

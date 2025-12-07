@@ -1,0 +1,49 @@
+ body {
+     background: linear-gradient(135deg, #1c2a48, #3a5068);
+     color: #f8f9fa;
+     min-height: 100vh;
+ }
+
+ .navbar-custom {
+     background-color: #0d1b2a;
+ }
+
+ .user-info {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+ }
+
+ .card-hover {
+     display: flex;
+     flex-direction: column;
+     justify-content: space-between;
+     height: 100%;
+     transition: transform 0.3s, box-shadow 0.3s;
+ }
+
+
+ .card-hover:hover {
+     transform: translateY(-10px);
+     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+ }
+
+ .card-gradient {
+     background: linear-gradient(135deg, #1f4068, #2c5364);
+     color: #f8f9fa;
+ }
+
+ .card-gradient-warning {
+     background: linear-gradient(135deg, #f3a712, #ff6f00);
+     color: #1c1c1c;
+ }
+
+ .card-gradient-secondary {
+     background: linear-gradient(135deg, #6c757d, #495057);
+     color: #f8f9fa;
+ }
+
+ .footer {
+     background-color: #0d1b2a;
+     color: #f8f9fa;
+ }

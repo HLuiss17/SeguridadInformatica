@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descifrar Texto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../static/styles/descifrar.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom py-3">
+        <div class="container">
+            <a class="navbar-brand text-white" href="{{ url_for('dashboard') }}">Seguridad Informática</a>
+            <div class="d-flex ms-auto user-info">
+                <span class="me-2">👤 {{ usuario }}</span>
+                <a href="/logout" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor principal -->
+    <div class="container d-flex justify-content-center mt-5">
+        <div class="card card-hover card-gradient-warning w-100" style="max-width: 700px;">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <i class="bi bi-unlock-fill display-1 mb-3"></i>
+                    <h3 class="card-title">Descifrar Texto</h3>
+                    <p class="instructions">
+                        Ingresa el texto cifrado que deseas descifrar y presiona "Descifrar". Podrás recuperar tu
+                        información original de manera segura.
+                    </p>
+                </div>
+
+                <!-- Ejemplo -->
+                <div class="mb-3">
+                    <h6>Ejemplo de texto cifrado:</h6>
+                    <p class="example-text">gAAAAABlYF... (texto cifrado)</p>
+                </div>
+
+                <!-- Formulario -->
+                <form method="POST" action="/descifrar" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="clave_privada" class="form-label">Archivo PEM de la clave privada</label>
+                        <input type="file" class="form-control" id="clave_privada" name="clave_privada" accept=".pem"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cifrado" class="form-label">Texto cifrado</label>
+                        <textarea class="form-control" name="cifrado" id="cifrado" rows="5"
+                            placeholder="Ingresa el texto cifrado aquí" required></textarea>
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        <button class="btn btn-warning btn-lg">Descifrar</button>
+                    </div>
+                </form>
+
+
+                <!-- Resultado -->
+                {% if resultado %}
+                <div class="mt-4">
+                    <h5>Texto Descifrado:</h5>
+                    <p class="alert alert-success">{{ resultado }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Volver -->
+                <div class="mt-3 text-center">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-dark">Volver al Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer text-center py-4 mt-5">
+        &copy; 2025 Proyecto de Seguridad Informática. Todos los derechos reservados.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
